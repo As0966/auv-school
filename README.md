@@ -12,6 +12,7 @@ Every episode has runnable code here. Every controller is tested on the same veh
 git clone https://github.com/As0966/auv-school.git
 cd auv-school
 pip install -e .
+python episodes/L1-01-vehicle-types/run.py           # lesson 1.1: hover robot vs torpedo
 python episodes/L4-02-pid-depth-hold/run.py          # prints the scorecard
 python episodes/L4-02-pid-depth-hold/run.py --plot   # also saves depth.png (needs matplotlib)
 python episodes/L1-02-buoyancy/run.py --plot          # flip and self-righting runs, saves roll.png
@@ -34,6 +35,7 @@ You only need Python 3.9 or newer and NumPy. ROS 2 and Gazebo are used later for
 | `episodes/L1-01-vehicle-types/` | Two shapes, two jobs: which way each vehicle can push, and what it costs to travel |
 | `episodes/L1-02-buoyancy/` | Why robots flip: stock, top-heavy and fixed vehicles released with thrusters off, plus a torpedo fleet check |
 | `episodes/L4-02-pid-depth-hold/` | Mission M1: dive from 1 m to 5 m under PID control |
+| `visuals/` | The Blender scripts that make the 3D scenes in the videos (see `visuals/README.md`) |
 | `tests/` | Checks on the physics (energy, symmetry, stability) and on the episode |
 
 ## The model
