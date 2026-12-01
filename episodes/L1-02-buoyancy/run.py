@@ -1,13 +1,16 @@
 """Episode 1.2: Buoyancy, ballast and why underwater robots flip.
 
-Three unpowered runs of the same vehicle, thrusters off, starting at 5 m depth:
+Three unpowered runs of the same vehicle, thrusters off, starting at 5 m depth.
+The vehicle is the BlueROV2 Heavy with its PUBLISHED, experimentally identified
+parameters (von Benzon et al. 2022, CC BY 4.0; see auvschool/vehicles/bluerov2.py):
 
-  stock      hover8 as built, let go from a 60 degree roll. It rights itself.
+  stock      BlueROV2 Heavy as built, let go from a 60 degree roll. It rights itself.
   top-heavy  a 2 kg light bar bolted on top, nudged by 5 degrees. It rolls over.
   fixed      the same light bar, plus foam on top and a little lead underneath,
              let go from 60 degrees. It rights itself again.
 
-Fleet check, the same idea on a torpedo-shaped vehicle:
+Fleet check, the same idea on the school's torpedo-shaped vehicle (illustrative
+numbers, not a real product):
 
   torpedo      as built, battery low in the hull, let go from 60 degrees.
   torpedo+bar  the same 2 kg light bar on its back, let go from 60 degrees.
@@ -19,7 +22,7 @@ Run from the repository root:
     python episodes/L1-02-buoyancy/run.py --animate   # saves flip.gif and flip_fleet.gif (needs matplotlib and pillow)
     python episodes/L1-02-buoyancy/run.py --csv       # saves roll.csv for your own plots
 
-The vehicle numbers are illustrative (see auvschool/vehicles).
+The light bar, foam and lead are example parts; their numbers are stated below.
 """
 import dataclasses
 import pathlib
@@ -29,7 +32,7 @@ import numpy as np
 
 from auvschool.sim import simulate
 from auvschool.sim.hydrostatics import add_payload, net_buoyancy, righting_stiffness
-from auvschool.vehicles import hover8, torpedo
+from auvschool.vehicles import bluerov2_heavy, torpedo
 
 DT, T_END, DEPTH = 0.02, 20.0, 5.0
 HERE = pathlib.Path(__file__).parent
@@ -42,7 +45,7 @@ LEAD = dict(mass=0.3, displaced_mass=0.027, pos=[0.0, 0.0, 0.15])        # dense
 
 
 def build():
-    stock = hover8()
+    stock = bluerov2_heavy()
     top_heavy = add_payload(stock, **LIGHT_BAR, name="top-heavy")
     fixed = add_payload(add_payload(top_heavy, **FOAM), **LEAD, name="fixed")
     stock.name = "stock"

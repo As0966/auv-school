@@ -28,6 +28,7 @@ You only need Python 3.9 or newer and NumPy. ROS 2 and Gazebo are used later for
 | `auvschool/sim/` | 6-DOF simulator in Fossen's vector-matrix form: mass, Coriolis, damping, restoring forces, kinematics, RK4 integration |
 | `auvschool/sim/hydrostatics.py` | Righting stiffness, net buoyancy, and `add_payload` for bolting weights or foam onto a vehicle |
 | `auvschool/vehicles/hover8.py` | Eight-thruster hover vehicle (illustrative parameters) |
+| `auvschool/vehicles/bluerov2.py` | BlueROV2 Heavy with published, experimentally identified parameters (von Benzon et al. 2022) |
 | `auvschool/vehicles/torpedo.py` | Torpedo-shaped vehicle for fleet checks (illustrative parameters) |
 | `auvschool/allocation/` | Thruster allocation by pseudo-inverse |
 | `auvschool/control/` | PID with output limits and anti-windup |
