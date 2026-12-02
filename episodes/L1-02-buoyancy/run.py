@@ -21,6 +21,7 @@ Run from the repository root:
     python episodes/L1-02-buoyancy/run.py --plot      # saves roll.png and roll_fleet.png (needs matplotlib)
     python episodes/L1-02-buoyancy/run.py --animate   # saves flip.gif and flip_fleet.gif (needs matplotlib and pillow)
     python episodes/L1-02-buoyancy/run.py --csv       # saves roll.csv for your own plots
+    python episodes/L1-02-buoyancy/run.py --json      # saves sim_runs.json (drives the 3D shots of the video)
 
 The light bar, foam and lead are example parts; their numbers are stated below.
 """
@@ -91,7 +92,24 @@ def report(title, runs):
         print(f"  {r['name']:12s} {r['stiffness']:12.2f} {r['net']:13.2f} {r['roll0']:6.0f}° {r['peak']:6.0f}° {round(r['final']) + 0:6d}° {r['settle']:18.1f}")
 
 
-def main(plot=False, animate=False, csv=False):
+def save_json(runs, filename, every=1):
+    """Time series of each run (roll in degrees, depth in m, centres in m, z down) for the 3D renderer."""
+    import json
+    out = {}
+    for r in runs:
+        v = r["vehicle"]
+        out[r["name"]] = dict(
+            source="BlueROV2 Heavy, von Benzon et al. 2022 (doi:10.3390/jmse10121898)" if r in runs[:3] else "school model",
+            dt=DT * every, t=[round(float(x), 3) for x in r["t"][::every]],
+            roll=[round(float(x), 3) for x in r["roll"][::every]], depth=[round(float(x), 4) for x in r["depth"][::every]],
+            zg=float(v.r_g[2]), zb=float(v.r_b[2]), k=float(r["stiffness"]), net=float(r["net"]),
+            roll0=float(r["roll0"]), settle=None if np.isnan(r["settle"]) else float(r["settle"]))
+    with open(HERE / filename, "w") as f:
+        json.dump(out, f)
+    print("saved", HERE / filename)
+
+
+def main(plot=False, animate=False, csv=False, json_out=False):
     runs, fleet = release(build()), release(build_fleet())
     report("Episode 1.2: thrusters off, released at 5 m depth", runs)
     report("Fleet check: torpedo-shaped vehicle", fleet)
@@ -103,6 +121,8 @@ def main(plot=False, animate=False, csv=False):
             np.savetxt(HERE / name, table, delimiter=",", fmt="%.4f", comments="",
                        header="t_s," + ",".join(f"roll_deg_{r['name']}" for r in group))
             print("saved", HERE / name)
+    if json_out:
+        save_json(runs, "sim_runs.json")
     if plot or animate:
         import matplotlib
         matplotlib.use("Agg")
@@ -187,4 +207,4 @@ def save_animation(runs, filename, hull, mast, lim, scale=3, fps=25):
 
 
 if __name__ == "__main__":
-    main(plot="--plot" in sys.argv, animate="--animate" in sys.argv, csv="--csv" in sys.argv)
+    main(plot="--plot" in sys.argv, animate="--animate" in sys.argv, csv="--csv" in sys.argv, json_out="--json" in sys.argv)
