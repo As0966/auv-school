@@ -34,3 +34,11 @@ def test_unpowered_vehicle_rights_itself_from_60_degrees():
     v = bluerov2_heavy()
     log = simulate(v, lambda t, eta, nu: np.zeros(6), 15.0, 0.02, eta0=[0, 0, 5, np.radians(60), 0, 0])
     assert abs(np.degrees(log["eta"][-1, 3])) < 2
+
+
+def test_horizontal_thrusters_vectored_45_deg():
+    """All four horizontal thrusters sit at 45 deg and cancel when pushed equally (vectored frame)."""
+    v = bluerov2_heavy()
+    h = v.thruster_dir[:4]
+    assert np.allclose(np.abs(h[:, :2]), 1 / np.sqrt(2))
+    assert np.allclose(h.sum(axis=0), 0.0)

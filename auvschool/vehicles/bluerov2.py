@@ -39,7 +39,9 @@ def bluerov2_heavy():
     mass, volume = 13.5, 0.0134
     # thruster layout (Table A1)
     h_pos = [_rotz(a) @ [0.156, 0.111, 0.085] for a in (0.0, 5.05, 1.91, np.pi)]
-    h_dir = [_rotz(b) @ [1 / np.sqrt(2), -1 / np.sqrt(2), 0.0] for b in (0.0, np.pi / 2, 3 * np.pi / 4, np.pi)]
+    # Table A1 prints beta_3 = 3*pi/4, which would turn thruster 3 sideways (0, 1, 0). The real frame mounts all
+    # four horizontal T200s at 45 deg, point-symmetric (thruster 3 mirrors thruster 2), so beta_3 = 3*pi/2 here.
+    h_dir = [_rotz(b) @ [1 / np.sqrt(2), -1 / np.sqrt(2), 0.0] for b in (0.0, np.pi / 2, 3 * np.pi / 2, np.pi)]
     v_pos = [_rotz(g) @ [0.120, 0.218, 0.0] for g in (0.0, 4.15, 1.01, np.pi)]
     v_dir = [np.array([0.0, 0.0, -1.0])] * 4
     return Vehicle(
