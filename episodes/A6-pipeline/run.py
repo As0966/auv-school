@@ -15,13 +15,15 @@ Run from the repository root:
 """
 import argparse
 import pathlib
+import sys
 
 import numpy as np
 
-from auvschool.inspection import (Pipe, critical_length, find_spans, measure_gap, pipe_bottom,
-                                  scan, seabed, viv_screen)
-
 HERE = pathlib.Path(__file__).parent
+sys.path.insert(0, str(HERE.parents[1]))   # repo root, so the script runs without installing the package
+
+from auvschool.inspection import (Pipe, critical_length, find_spans, los_heading, measure_gap,  # noqa: E402
+                                  pipe_bottom, scan, seabed, track_pipe, viv_screen)
 
 
 def survey(pipe, dx=0.25, length=200.0, seed=1):
@@ -38,6 +40,13 @@ def main():
     ap.add_argument("--plot", action="store_true")
     a = ap.parse_args()
     pipe = Pipe()
+    print("Following the pipe (LOS guidance, kinematic demo, start 5 m off the pipe at 1 m/s):")
+    print(f"  worked example: e = 2 m, Delta = 10 m -> steer {np.degrees(-los_heading(2.0, 0.0, 10.0)):.1f} deg toward the pipe")
+    for delta in (4.0, 10.0, 20.0):
+        r = track_pipe(5.0, delta)
+        on = r["s"][np.argmax(np.abs(r["e"]) < 0.5)]
+        print(f"  Delta = {delta:4.1f} m: within 0.5 m of the pipe after {on:5.1f} m, overshoot {max(0.0, -r['e'].min()):.2f} m")
+    print()
     xs, gaps, truth = survey(pipe)
     print(f"Pipe: D = {pipe.D:.4f} m, wall {pipe.t * 1000:.1f} mm, effective mass {pipe.m_e:.1f} kg/m")
     print(f"Laser gap error: max {1000 * np.max(np.abs(gaps - truth)):.1f} mm over {len(xs)} stations")
