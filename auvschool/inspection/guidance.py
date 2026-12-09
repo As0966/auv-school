@@ -1,7 +1,7 @@
 """Line-of-sight (LOS) guidance for following a straight pipeline (kinematic demo).
 
 Textbook method (Fossen, Handbook of Marine Craft Hydrodynamics and Motion Control, 2nd ed.,
-2021, ch. 12): steer toward a point a look-ahead distance Delta further along the pipe,
+2021, chapter on guidance systems): steer toward a point a look-ahead distance Delta further along the pipe,
 
     psi_d = psi_pipe - atan(e / Delta)
 
